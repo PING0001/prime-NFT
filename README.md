@@ -1,57 +1,103 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# Prime NFT - 素数 NFT 项目
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+一个基于素数的 ERC-721 NFT 智能合约项目，每个 NFT 对应一个唯一的素数。
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## 🚀 项目特性
 
-## Project Overview
+- **素数验证**: 内置素数算法，确保只有素数可以被铸造
+- **唯一性保证**: 每个素数只能被铸造一次
+- **灵活铸造**: 支持单个和批量铸造
+- **Web3 前端**: 完整的前端界面，支持 MetaMask 连接
+- **多网络支持**: 支持 Flow 测试网等多个区块链网络
 
-This example project includes:
+## 📁 项目结构
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+```
+├── contracts/          # 智能合约
+│   └── NFT.sol        # Prime NFT 主合约
+├── frontend/          # 前端应用
+│   ├── index.html     # 主页面
+│   └── app.js         # 前端逻辑
+├── ignition/          # 部署脚本
+│   └── modules/       # Hardhat Ignition 模块
+├── test/              # 测试文件
+└── hardhat.config.ts  # Hardhat 配置
+```
 
-## Usage
+## 🛠️ 快速开始
 
-### Running Tests
+### 1. 安装依赖
+```bash
+npm install
+```
 
-To run all the tests in the project, execute the following command:
+### 2. 编译合约
+```bash
+npx hardhat compile
+```
 
-```shell
+### 3. 运行测试
+```bash
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+### 4. 部署合约
+```bash
+# 部署到本地网络
+npx hardhat ignition deploy ignition/modules/NFT.ts
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
+# 部署到 Flow 测试网
+npx hardhat ignition deploy --network flowTestnet ignition/modules/NFT.ts
 ```
 
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+### 5. 启动前端
+```bash
+cd frontend
+./start.sh
+# 或直接用浏览器打开 index.html
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+## 🎯 主要功能
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+### 智能合约功能
+- `isPrime(uint256 n)` - 检查数字是否为素数
+- `mint(address to, uint256 primeNumber, string memory tokenURI)` - 铸造单个素数 NFT
+- `batchMint(address to, uint256[] memory primeNumbers, string[] memory tokenURIs)` - 批量铸造
+- `getPrimesOfOwner(address owner)` - 获取用户拥有的所有素数
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+### 前端功能
+- 🔗 连接 MetaMask 钱包
+- 🔍 素数检查工具
+- 🎨 NFT 铸造界面
+- 📊 合约信息展示
+- 👤 用户 NFT 管理
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+## ⚙️ 配置
+
+### 环境变量
+创建 `.env` 文件并配置：
+```env
+FLOW_TESTNET_RPC_URL=your_rpc_url
+FLOW_TESTNET_PRIVATE_KEY=your_private_key
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+### 网络配置
+项目支持多个网络，在 `hardhat.config.ts` 中配置。
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+## 📖 技术栈
+
+- **智能合约**: Solidity ^0.8.28, OpenZeppelin
+- **开发框架**: Hardhat 3.0
+- **前端**: HTML/CSS/JavaScript, ethers.js v6
+- **测试**: Mocha, Chai
+- **部署**: Hardhat Ignition
+
+## 🔗 相关链接
+
+- [Hardhat 文档](https://hardhat.org/docs)
+- [OpenZeppelin 合约](https://docs.openzeppelin.com/contracts)
+- [ethers.js 文档](https://docs.ethers.org)
+
+## 📄 许可证
+
+MIT License
